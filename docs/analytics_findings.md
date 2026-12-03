@@ -40,6 +40,14 @@ This finding is a property of our synthetic simulation's current parameters, not
 Monthly stockout rates for Malaria-service-area commodities show a clean, repeating annual pattern: sharp peaks during Kenya's long rains (March-May, ~19-21% stockout) and a secondary peak during the short rains (October-December, ~13-15%), with troughs in the dry months (~7-9%). This pattern repeats consistently across all 5 simulated years (2021-2025), confirming the `seasonal_multiplier()` mechanism in the simulation is producing a stable, detectable effect rather than noise.
 
 This is a useful, realistic feature for future ML models (Phase 7/8) to learn - a model that ignores seasonality would systematically underestimate malaria commodity stockout risk during rainy seasons.
+
+## Finding 6: Rule-based risk scoring surfaces a coherent, actionable priority list
+
+A simple risk score (`stockout_rate_pct × criticality_weight`, with Essential commodities weighted 2x Routine) applied at the facility-commodity level produces a top-20 highest-risk list dominated by exactly the commodities identified in Finding 4 (contraceptive implants, injectable artesunate, sulphadoxine/pyrimethamine, artemether/lumefantrine, malaria RDTs) - all Essential, low-volume, and/or seasonal. This internal consistency across independently-run queries (aggregate commodity-level analysis vs. granular facility-level scoring) is a good sign the underlying simulation mechanics are coherent, not just superficially plausible in isolation.
+
+This SQL-only risk score is a deliberate baseline, ahead of the more sophisticated resupply-prioritization model planned for Phase 9 (which will incorporate additional factors: days-of-stock-remaining, supplier reliability, lead time, and geographic risk).
+
+
 ---
 
 *Last updated: Phase 6 (Analytics)*
