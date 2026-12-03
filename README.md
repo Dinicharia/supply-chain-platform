@@ -2,7 +2,7 @@
 
 A portfolio project demonstrating end-to-end data engineering, machine learning, and MLOps: predicting medicine stockout risk across health facilities in Kenya.
 
-**Status:** In development — Phase 5 (Prefect orchestration) complete. Local data platform is fully built and reproducible via a single orchestrated pipeline.
+**Status:** In development — Phase 6 (Analytics) complete. Local data platform is fully built and reproducible, with SQL-based KPIs and analytical findings documented in `docs/analytics_findings.md`.
 
 ---
 
@@ -64,7 +64,7 @@ This runs the full pipeline end-to-end: loads real facility/commodity-readiness 
 - [x] Phase 3 — Data Modeling
 - [x] Phase 4 — Local Data Platform
 - [x] Phase 5 — Prefect Orchestration
-- [ ] Phase 6 — Analytics
+- [x] Phase 6 — Analytics
 - [ ] Phase 7 — Stockout ML
 - [ ] Phase 8 — Forecasting
 - [ ] Phase 9 — Risk & Resupply
