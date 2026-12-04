@@ -28,7 +28,8 @@ This platform predicts stockout risk for essential medicines across health facil
 
 ### Synthetic data
 - `suppliers`, `orders`, `shipments`, and all `inventory_daily` records are synthetically generated, **not real**.
-- `inventory_daily` is generated via a day-by-day discrete-time simulation (2021-2025, 5 years) incorporating: facility-tier-based consumption multipliers, per-commodity base consumption rates, malaria seasonality (Kenya's long/short rains), a reorder-point inventory policy (varying by commodity criticality), and supplier lead-time/reliability effects.
+- `inventory_daily` is generated via a day-by-day discrete-time simulation (2021-2025, 5 years) incorporating: facility-tier-based consumption multipliers, per-commodity base consumption rates, malaria seasonality (Kenya's long/short rains), a lead-time-based reorder-point policy (reorder when stock falls below expected demand during the supplier's lead time plus safety stock, with more safety days for Essential commodities than Routine ones), and supplier lead-time/reliability effects.
+- `shipments` are generated after the inventory simulation and do not feed back into it, so shipment delays do not cause stockouts in this dataset.
 - **Stockouts are never directly assigned** — they emerge naturally when simulated consumption outpaces simulated resupply, specifically to avoid data leakage in future ML models (a stockout label must never be traceable back to a rule that generated it directly).
 
 ## Data Model
