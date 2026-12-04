@@ -2,6 +2,9 @@
 
 Findings from Phase 6 exploratory analysis of the synthetic inventory simulation. Queries referenced live in `sql/analytics/`.
 
+> **CORRECTION (Phase 7):** Findings 1-6 below were computed on the first version of the simulation, whose reorder policy was inverted. Essential commodities reordered *later* than Routine ones, and reorder points ignored supplier lead time. The simulation was corrected in the Phase 7 commit "fix: correct inverted reorder policy". On the corrected data the overall daily stockout rate is **1.41%**, down from 10.68%.
+>
+> Finding 4's explanation was wrong. It attributed the high Essential stockout rates mainly to low volume and seasonality, but the dominant cause was the inverted policy. The numbers in Findings 1-3, 5 and 6 are being regenerated. They are kept below only as a record of the original run.
 ---
 
 ## Finding 1: Overall stockout rate is 10.68%
